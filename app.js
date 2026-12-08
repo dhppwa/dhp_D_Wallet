@@ -20,7 +20,7 @@ const getApi = () => window.api;
 const app = document.querySelector('#app');
 const toast = document.querySelector('#toast');
 // เปลี่ยนเลขท้ายเมื่อ Build ใหม่ในวันเดียวกัน (YYMMDD-ลำดับครั้งที่ Build)
-const APP_BUILD_VERSION = '261124-2';
+const APP_BUILD_VERSION = '261208-1';
 const SESSION_KEY = 'benefit-session';
 const SAVED_LOGIN_KEY = 'benefit-saved-login';
 const FIRST_LOGIN_ID_KEY = 'benefit-first-login-id';
@@ -301,6 +301,8 @@ function isIosDevice() {
 function showInstallGuide() {
   if (installGuideShown || isInstalledPwa()) return;
   const ios = isIosDevice();
+  // ถ้าเบราว์เซอร์ยังไม่มีหน้าติดตั้ง ห้ามบังหน้าจอด้วยปุ่มที่กดไม่ได้
+  if (!ios && !window.pwaInstallReady) return;
   installGuideShown = true;
   document.body.insertAdjacentHTML('beforeend', `
     <div id="pwa-install-guide" style="position:fixed; inset:0; z-index:30000; display:grid; place-items:center; padding:20px; background:rgba(20,40,29,.62);">
@@ -315,8 +317,12 @@ function showInstallGuide() {
     </div>`);
   const guide = document.querySelector('#pwa-install-guide');
   document.querySelector('#btn-install-pwa')?.addEventListener('click', async () => {
-    const opened = await window.requestPwaInstall?.();
-    if (!opened) guide.querySelector('p').textContent = 'กรุณาติดตั้งแอปจากเมนูเบราว์เซอร์ แล้วเปิดจากไอคอนบนหน้าจอหลัก';
+    const accepted = await window.requestPwaInstall?.();
+    if (accepted) {
+      showInstalledPwaNotice();
+    } else if (guide.isConnected) {
+      guide.querySelector('p').textContent = 'กรุณาติดตั้งแอปจากเมนูเบราว์เซอร์ แล้วเปิดจากไอคอนบนหน้าจอหลัก';
+    }
   });
 }
 
@@ -324,6 +330,7 @@ window.addEventListener('pwa-install-available', showInstallGuide);
 
 function showInstalledPwaNotice() {
   if (isInstalledPwa()) return;
+  if (document.querySelector('#pwa-installed-notice')) return;
   window.close();
   document.querySelector('#pwa-install-guide')?.remove();
   localStorage.setItem(INSTALL_GUIDE_DISMISSED_KEY, '1');
@@ -334,8 +341,10 @@ function showInstalledPwaNotice() {
         <div style="font-size:36px;">✅</div>
         <h2 style="margin:6px 0; font-size:1.3rem; color:#194832;">ติดตั้งแอปแล้ว</h2>
         <p style="margin:0 0 16px; color:#766b5e; line-height:1.55;">กรุณาปิดหน้าเว็บนี้ แล้วเปิดแอปจากไอคอนที่เพิ่งติดตั้งบนหน้าจอหลัก</p>
+        <button id="btn-close-installed-notice" type="button" style="padding:10px 14px; border:0; border-radius:10px; background:#256b45; color:#fff; font-weight:700;">รับทราบ</button>
       </section>
     </div>`);
+  document.querySelector('#btn-close-installed-notice').onclick = () => document.querySelector('#pwa-installed-notice')?.remove();
 }
 
 window.addEventListener('pwa-installed', showInstalledPwaNotice);

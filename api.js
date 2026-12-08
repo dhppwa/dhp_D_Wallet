@@ -431,7 +431,7 @@ async login({ loginId, phone, password }) {
 
     const { data: userRecord, error: fetchErr } = await supabase
       .from('Cafe_Amazon_Promosion_House')
-      .select('All_Use, All_Limit, Day_Limit, LimitAll, LimitType, Detail, Discount')
+      .select('All_Use, All_Limit, Day_Limit, LimitAll, LimitType, Detail')
       .eq('Phone_No', cleanPhone)
       .maybeSingle();
 
@@ -468,7 +468,6 @@ async login({ loginId, phone, password }) {
       issuedAt,
       expiresAt: issuedAt + 3 * 60 * 1000,
       productId: strProductId,
-      discount: Math.min(100, Math.max(0, Number(userRecord.Discount ?? 0))),
       address: address || userRecord.Detail || '-',
       phone: cleanPhone,
       Confirm_Coupon: false,

@@ -20,7 +20,7 @@ const getApi = () => window.api;
 const app = document.querySelector('#app');
 const toast = document.querySelector('#toast');
 // เปลี่ยนเลขท้ายเมื่อ Build ใหม่ในวันเดียวกัน (YYMMDD-ลำดับครั้งที่ Build)
-const APP_BUILD_VERSION = '261208-1';
+const APP_BUILD_VERSION = '261208-2';
 const SESSION_KEY = 'benefit-session';
 const SAVED_LOGIN_KEY = 'benefit-saved-login';
 const FIRST_LOGIN_ID_KEY = 'benefit-first-login-id';
@@ -682,7 +682,7 @@ function openCustomAmountDialog() {
     <div id="custom-amount-dialog" style="position:fixed; inset:0; z-index:50000; display:grid; place-items:center; padding:20px; background:rgba(20,40,29,.62);">
       <form id="custom-amount-form" role="dialog" aria-modal="true" style="width:min(100%,360px); padding:22px; border-radius:18px; background:#fffaf4; color:#2c241d; box-shadow:0 20px 45px rgba(0,0,0,.28);">
         <h3 style="margin:0 0 8px; color:#14532d;">อาหาร / เครื่องดื่ม</h3>
-        <label for="custom-amount-input" style="display:block; margin:14px 0 7px; font-weight:700;">จำนวนเงิน (บาท)</label>
+        <label for="custom-amount-input" style="display:block; margin:14px 0 7px; font-weight:700;">จำนวนเงินสุทธิหลังหักส่วนลด (บาท)</label>
         <input id="custom-amount-input" type="number" inputmode="decimal" min="0.01" max="999999.99" step="0.01" required autofocus style="width:100%; box-sizing:border-box; padding:12px; border:1px solid #cbd5e1; border-radius:10px; font-size:1rem; text-align:right;">
         <p id="custom-amount-unit" aria-live="polite" style="min-height:1.4em; margin:7px 0 0; color:#475569; font-size:.92rem; text-align:right;">-</p>
         <div style="display:flex; gap:10px; margin-top:20px;">

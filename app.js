@@ -20,7 +20,7 @@ const getApi = () => window.api;
 const app = document.querySelector('#app');
 const toast = document.querySelector('#toast');
 // เปลี่ยนเลขท้ายเมื่อ Build ใหม่ในวันเดียวกัน (YYMMDD-ลำดับครั้งที่ Build)
-const APP_BUILD_VERSION = '261208-2';
+const APP_BUILD_VERSION = '291209-1';
 const SESSION_KEY = 'benefit-session';
 const SAVED_LOGIN_KEY = 'benefit-saved-login';
 const FIRST_LOGIN_ID_KEY = 'benefit-first-login-id';
@@ -799,6 +799,7 @@ async function renderHistory() {
               <div style="display: inline-flex; flex-direction: column; align-items: center; gap: 5px; max-width: 92px;">
                 ${imgHtml}
                 <strong style="font-size: 0.8rem; line-height: 1.25; display: block; overflow-wrap: anywhere;">${esc(product.name)}</strong>
+                ${/^C-\d+$/i.test(String(item.productId || '')) && item.amount != null && Number.isFinite(item.amount) ? `<span style="font-size:0.8rem; color:#047857; font-weight:700; white-space:nowrap;">฿${item.amount.toLocaleString('th-TH', { minimumFractionDigits:2, maximumFractionDigits:2 })}</span>` : ''}
               </div>
             </td>
           </tr>

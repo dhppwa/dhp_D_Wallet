@@ -544,7 +544,7 @@ async login({ loginId, phone, password }) {
 
     const { data: bills, error: billErr } = await supabase
       .from('Cafe_Amazon_Bill')
-      .select('ID, InsertDate, Coupon_No, Bill_No, Product_Type, ItemDetail')
+      .select('ID, InsertDate, Coupon_No, Bill_No, Product_Type, ItemDetail, Price')
       .eq('Cafe_Amazon_PK', user.ID)
       .order('InsertDate', { ascending: false });
 
@@ -586,6 +586,7 @@ async login({ loginId, phone, password }) {
         billNo: item.Bill_No || '-',
         couponNo: item.Coupon_No || '-',
         productId: String(productId),
+        amount: item.Price == null ? null : Number(item.Price),
         productName: normalProductNames[productId] || item.ItemDetail || (/^C-\d+$/i.test(String(productId)) ? 'อาหาร / เครื่องดื่ม' : ''),
         useDate: item.InsertDate ? new Date(item.InsertDate).toLocaleString('th-TH', {
           year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'

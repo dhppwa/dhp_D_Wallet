@@ -277,6 +277,7 @@ async login({ loginId, phone, password }) {
     Email: data.Email || '',
     LoginType: Number(data.LoginType ?? 0),
     Access_Level: Number(data.Access_Level ?? 0),
+    Discount: Number(data.Discount ?? 0),
     isDefaultPassword: isDefaultPassword // ส่งค่านี้ไปยัง app.js
   };
 

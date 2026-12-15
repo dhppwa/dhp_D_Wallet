@@ -20,7 +20,7 @@ const getApi = () => window.api;
 const app = document.querySelector('#app');
 const toast = document.querySelector('#toast');
 // เปลี่ยนเลขท้ายเมื่อ Build ใหม่ในวันเดียวกัน (YYMMDD-ลำดับครั้งที่ Build)
-const APP_BUILD_VERSION = '261215-1';
+const APP_BUILD_VERSION = '261215-2';
 const SESSION_KEY = 'benefit-session';
 const SAVED_LOGIN_KEY = 'benefit-saved-login';
 const FIRST_LOGIN_ID_KEY = 'benefit-first-login-id';
@@ -643,7 +643,7 @@ async function renderProducts({ restoreSelection = false } = {}) {
     }
     
     document.querySelector('#btn-history')?.addEventListener('click', () => renderHistory());
-    document.querySelector('#btn-custom-amount')?.addEventListener('click', () => {
+    document.querySelector('#btn-custom-amount')?.addEventListener('click', async () => {
       if (usageStatus.blocked) {
         showAppDialog(usageStatus.reason, { title: 'ไม่สามารถใช้สิทธิ์ได้' });
         return;
@@ -652,7 +652,15 @@ async function renderProducts({ restoreSelection = false } = {}) {
         temperature: document.querySelector('[data-temperature-choice][aria-pressed="true"]')?.dataset.temperatureChoice || null,
         scrollTop: document.querySelector('.product-selection-screen')?.scrollTop || 0
       };
-      openCustomAmountDialog(user);
+      try {
+        const latestUser = await api.getMemberProfile(userPhone);
+        session.user = { ...session.user, ...latestUser };
+        saveSession(session);
+        user = session.user;
+        openCustomAmountDialog(user);
+      } catch (error) {
+        showAppDialog(error.message || 'ไม่สามารถดึงข้อมูลสมาชิกล่าสุด', { title: 'ข้อมูลสมาชิก' });
+      }
     });
 
     document.querySelectorAll('.product').forEach(el => el.onclick = () => {

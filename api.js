@@ -301,7 +301,7 @@ async login({ loginId, phone, password }) {
     if (!cleanPhone) throw new Error('ไม่พบเบอร์โทรศัพท์ของผู้ใช้งาน');
     const { data, error } = await getSupabase()
       .from('Cafe_Amazon_Promosion_House')
-      .select('ID, Phone_No, Name, Detail, Remark, All_Use, All_Limit, Day_Limit, LimitAll, LimitType, Access_Level, IsUse, Username, LoginType, Email')
+      .select('ID, Phone_No, Name, Detail, Remark, All_Use, All_Limit, Day_Limit, LimitAll, LimitType, Access_Level, IsUse, Username, LoginType, Email, Discount')
       .eq('Phone_No', cleanPhone)
       .maybeSingle();
     if (error) throw new Error(`ไม่สามารถดึงข้อมูลสมาชิกล่าสุด: ${error.message}`);
@@ -323,6 +323,7 @@ async login({ loginId, phone, password }) {
       Day_Limit: Number(data.Day_Limit ?? 1),
       LimitAll: Boolean(data.LimitAll),
       LimitType: data.LimitType == null || String(data.LimitType).trim() === '' ? null : Number(data.LimitType),
+      Discount: Number(data.Discount ?? 0),
       Access_Level: Number(data.Access_Level ?? 0),
       isUse: Boolean(data.IsUse),
       IsUse: Boolean(data.IsUse),

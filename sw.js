@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'amazon-client-';
-const CACHE_NAME = `${CACHE_PREFIX}v196`;
+const CACHE_NAME = `${CACHE_PREFIX}v198`;
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

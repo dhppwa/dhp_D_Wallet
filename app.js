@@ -20,7 +20,7 @@ const getApi = () => window.api;
 const app = document.querySelector('#app');
 const toast = document.querySelector('#toast');
 // เปลี่ยนเลขท้ายเมื่อ Build ใหม่ในวันเดียวกัน (YYMMDD-ลำดับครั้งที่ Build)
-const APP_BUILD_VERSION = '261215-2';
+const APP_BUILD_VERSION = '261229-1';
 const SESSION_KEY = 'benefit-session';
 const SAVED_LOGIN_KEY = 'benefit-saved-login';
 const FIRST_LOGIN_ID_KEY = 'benefit-first-login-id';
@@ -271,7 +271,7 @@ const saveSession = (value, remember = localStorage.getItem(SESSION_KEY) !== nul
 const getSavedLogin = () => {
   try {
     const value = JSON.parse(localStorage.getItem(SAVED_LOGIN_KEY) || 'null');
-    return value?.loginId && value?.password ? value : null;
+    return value?.loginId ? value : null;
   } catch (error) {
     return null;
   }
@@ -526,11 +526,14 @@ function renderForceChangePassword() {
           ? session.user?.Email
           : session.user?.phone || session.user?.Phone_No;
       const loginId = savedLogin?.loginId || firstLoginId || fallbackLoginId;
-      if (loginId) saveLoginCredentials(loginId, newPassword);
+      if (loginId) saveLoginCredentials(loginId, '');
+      else localStorage.removeItem(SAVED_LOGIN_KEY);
       // หลังเปลี่ยนรหัสครั้งแรก ให้หน้า Login เปิดจำรหัสและติ๊กช่องนี้เสมอ
       localStorage.setItem(REMEMBER_LOGIN_ENABLED_KEY, '1');
       sessionStorage.removeItem(FIRST_LOGIN_ID_KEY);
       await logoutUser();
+      const passwordInput = document.querySelector('#auth-form input[name="password"]');
+      if (passwordInput) { passwordInput.value = ''; passwordInput.focus(); }
       showToast('เปลี่ยนรหัสผ่านสำเร็จ กรุณาเข้าสู่ระบบด้วยรหัสผ่านใหม่');
     } catch (err) {
       showToast(err.message);
